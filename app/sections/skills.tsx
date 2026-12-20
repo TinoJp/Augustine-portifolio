@@ -5,19 +5,32 @@ import { SectionWrapper } from '@/components/section-wrapper';
 import { SectionHeading } from '@/components/section-heading';
 import { GlassCard } from '@/components/glass-card';
 
-interface SkillCategory {
-  title: string;
-  color: string;
-  skills: string[];
-}
-
-const skillCategories: SkillCategory[] = [
-  { title: 'Programming Languages', color: 'from-cyan-400 to-blue-500', skills: ['Java', 'C++', 'Python', 'JavaScript'] },
-  { title: 'Backend Development', color: 'from-blue-400 to-indigo-500', skills: ['Spring Boot', 'REST APIs', 'JPA', 'Hibernate'] },
-  { title: 'Databases', color: 'from-emerald-400 to-teal-500', skills: ['PostgreSQL', 'SQL', 'MySQL'] },
-  { title: 'Web Technologies', color: 'from-orange-400 to-amber-500', skills: ['HTML', 'CSS', 'Next.js', 'TypeScript'] },
-  { title: 'Cybersecurity', color: 'from-purple-400 to-pink-500', skills: ['Linux', 'Networking', 'Security Fundamentals', 'Digital Forensics Labs', 'OWASP Basics'] },
-  { title: 'Development Tools', color: 'from-rose-400 to-red-500', skills: ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Postman', 'Wireshark', 'Nmap'] },
+const skillCategories = [
+  {
+    title: 'Programming',
+    description: 'Languages used in coursework and project development.',
+    skills: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'TypeScript'],
+  },
+  {
+    title: 'Backend & APIs',
+    description: 'Technologies used to build and test server-side applications.',
+    skills: ['Spring Boot', 'FastAPI', 'REST APIs'],
+  },
+  {
+    title: 'Databases',
+    description: 'Relational database technologies and query languages.',
+    skills: ['PostgreSQL', 'MySQL', 'SQL'],
+  },
+  {
+    title: 'Cybersecurity',
+    description: 'Core areas and tools being studied through authorised labs and practice.',
+    skills: ['Linux', 'Networking', 'OWASP Fundamentals', 'Nmap', 'Wireshark', 'Metasploit'],
+  },
+  {
+    title: 'Development Tools',
+    description: 'Tools used in everyday development workflows.',
+    skills: ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Postman'],
+  },
 ];
 
 export function Skills() {
@@ -25,30 +38,31 @@ export function Skills() {
     <SectionWrapper id="skills" className="relative">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          title="Skills"
-          subtitle="Technologies and tools I work with"
+          title="Technical Skills"
+          subtitle="Technologies and tools I use or am actively practising"
         />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, categoryIndex) => (
+          {skillCategories.map((category, index) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
-              <GlassCard glow="cyan" className="p-6 h-full">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`h-1 w-8 rounded-full bg-gradient-to-r ${category.color}`} />
-                  <h3 className="text-lg font-semibold">{category.title}</h3>
-                </div>
-                <div className="space-y-4">
-                  <ul className="list-disc list-inside">
-                    {category.skills.map((skill) => (
-                      <li key={skill} className="text-sm">{skill}</li>
-                    ))}
-                  </ul>
+              <GlassCard className="p-6 h-full">
+                <h3 className="text-lg font-semibold mb-2">{category.title}</h3>
+                <p className="text-sm text-muted-foreground mb-5">{category.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 text-sm rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </GlassCard>
             </motion.div>

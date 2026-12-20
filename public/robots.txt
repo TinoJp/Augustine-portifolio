@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://augustine-portifolio.vercel.app/sitemap.xml
