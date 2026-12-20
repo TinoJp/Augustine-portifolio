@@ -4,111 +4,21 @@ import { motion } from 'framer-motion';
 import { SectionWrapper } from '@/components/section-wrapper';
 import { SectionHeading } from '@/components/section-heading';
 import { GlassCard } from '@/components/glass-card';
-import { Progress } from '@/components/ui/progress';
-
-interface Skill {
-  name: string;
-  level: number;
-}
 
 interface SkillCategory {
   title: string;
   color: string;
-  skills: Skill[];
+  skills: string[];
 }
 
 const skillCategories: SkillCategory[] = [
-  {
-    title: 'Programming',
-    color: 'from-cyan-400 to-blue-500',
-    skills: [
-      { name: 'Java', level: 70 },
-      { name: 'C++', level: 80 },
-      { name: 'Python', level: 60},
-      { name: 'JavaScript', level: 70 },
-      { name: 'HTML', level: 85 },
-      { name: 'CSS', level: 80 },
-    ],
-  },
-  {
-    title: 'Backend',
-    color: 'from-blue-400 to-indigo-500',
-    skills: [
-      { name: 'Spring Boot', level: 20 },
-      { name: 'REST APIs', level: 10 },
-      { name: 'JPA', level: 80 },
-      { name: 'Hibernate', level: 50 },
-    ],
-  },
-  {
-    title: 'Database',
-    color: 'from-emerald-400 to-teal-500',
-    skills: [
-      { name: 'PostgreSQL', level: 85 },
-      { name: 'SQL', level: 40 },
-    ],
-  },
-  {
-    title: 'Cybersecurity',
-    color: 'from-purple-400 to-pink-500',
-    skills: [
-      { name: 'Networking', level: 60 },
-      { name: 'Linux', level: 70 },
-      { name: 'Security Fundamentals', level: 85 },
-      { name: 'Digital Forensics', level: 20 },
-      { name: 'OWASP Basics', level: 70 },
-    ],
-  },
-  {
-    title: 'Tools',
-    color: 'from-orange-400 to-amber-500',
-    skills: [
-      { name: 'Git', level: 50 },
-      { name: 'GitHub', level: 85 },
-      { name: 'VS Code', level: 90 },
-      { name: 'IntelliJ IDEA', level: 85 },
-      { name: 'Postman', level: 20 },
-      
-    ],
-  },
-  {
-    title: 'Soft Skills',
-    color: 'from-rose-400 to-red-500',
-    skills: [
-      { name: 'Communication', level: 85 },
-      { name: 'Critical Thinking', level: 90 },
-      { name: 'Teamwork', level: 88 },
-      { name: 'Leadership', level: 75 },
-      { name: 'Problem Solving', level: 92 },
-    ],
-  },
+  { title: 'Programming Languages', color: 'from-cyan-400 to-blue-500', skills: ['Java', 'C++', 'Python', 'JavaScript'] },
+  { title: 'Backend Development', color: 'from-blue-400 to-indigo-500', skills: ['Spring Boot', 'REST APIs', 'JPA', 'Hibernate'] },
+  { title: 'Databases', color: 'from-emerald-400 to-teal-500', skills: ['PostgreSQL', 'SQL', 'MySQL'] },
+  { title: 'Web Technologies', color: 'from-orange-400 to-amber-500', skills: ['HTML', 'CSS', 'Next.js', 'TypeScript'] },
+  { title: 'Cybersecurity', color: 'from-purple-400 to-pink-500', skills: ['Linux', 'Networking', 'Security Fundamentals', 'Digital Forensics Labs', 'OWASP Basics'] },
+  { title: 'Development Tools', color: 'from-rose-400 to-red-500', skills: ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Postman', 'Wireshark', 'Nmap'] },
 ];
-
-function SkillBar({ skill, index }: { skill: Skill; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="space-y-2"
-    >
-      <div className="flex justify-between items-center">
-        <span className="text-sm font-medium">{skill.name}</span>
-        <span className="text-xs text-muted-foreground">{skill.level}%</span>
-      </div>
-      <div className="h-2 rounded-full bg-muted overflow-hidden">
-        <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: index * 0.05 + 0.3, ease: 'easeOut' }}
-        />
-      </div>
-    </motion.div>
-  );
-}
 
 export function Skills() {
   return (
@@ -134,9 +44,11 @@ export function Skills() {
                   <h3 className="text-lg font-semibold">{category.title}</h3>
                 </div>
                 <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <SkillBar key={skill.name} skill={skill} index={skillIndex} />
-                  ))}
+                  <ul className="list-disc list-inside">
+                    {category.skills.map((skill) => (
+                      <li key={skill} className="text-sm">{skill}</li>
+                    ))}
+                  </ul>
                 </div>
               </GlassCard>
             </motion.div>

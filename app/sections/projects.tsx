@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Code2, Utensils, Users, Building2, Shield, Brain } from 'lucide-react';
+import { Github, ExternalLink, Code2, Utensils, Users, Building2, Shield } from 'lucide-react';
 import { SectionWrapper } from '@/components/section-wrapper';
 import { SectionHeading } from '@/components/section-heading';
 import { GlassCard } from '@/components/glass-card';
@@ -11,6 +11,7 @@ interface Project {
   title: string;
   description: string;
   technologies: string[];
+  category: 'Production Project' | 'Personal Project' | 'Learning Project';
   githubUrl?: string;
   demoUrl?: string;
   icon: React.ElementType;
@@ -19,42 +20,48 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'Online Food Ordering System',
-    description: 'A full-stack food ordering platform built with Java Spring Boot featuring user authentication, menu management, order processing, and payment integration.',
-    technologies: ['Java', 'Spring Boot', 'MySQL', 'REST API', 'HTML', 'CSS'],
-    githubUrl: 'https://github.com',
-    demoUrl: 'https://demo.example.com',
-    icon: Utensils,
+    title: 'Icashop',
+    description: 'My production e-commerce project at icashop.co.tz, built to support an online shopping workflow.',
+    technologies: ['Web Development', 'E-commerce'],
+    category: 'Production Project',
+    icon: Building2,
     featured: true,
+  },
+  {
+    title: 'Online Food Ordering System',
+    description: 'A learning project exploring authentication, menu management, and order processing with a Java backend.',
+    technologies: ['Java', 'Spring Boot', 'MySQL', 'REST API', 'HTML', 'CSS'],
+    category: 'Learning Project',
+    icon: Utensils,
   },
   {
     title: 'Student Management System',
-    description: 'A C++ console application for managing student records, grades, and course enrollments with file persistence and data validation.',
+    description: 'A C++ console application for learning record management, file persistence, and data validation.',
     technologies: ['C++', 'OOP', 'File I/O', 'Data Structures'],
-    githubUrl: 'https://github.com',
+    category: 'Learning Project',
     icon: Users,
-    featured: true,
   },
   {
     title: 'Business Directory System',
-    description: 'A web-based business directory allowing users to search, filter, and review local businesses with admin dashboard functionality.',
+    description: 'An academic and experimental web directory for exploring search, filtering, and basic administration.',
     technologies: ['JavaScript', 'PHP', 'MySQL', 'HTML', 'CSS', 'XAMPP'],
-    githubUrl: 'https://github.com',
-    demoUrl: 'https://demo.example.com',
+    category: 'Learning Project',
     icon: Building2,
   },
   {
-    title: 'Cybersecurity Lab Projects',
-    description: 'Collection of hands-on cybersecurity exercises including network scanning, vulnerability assessment, and digital forensics investigations.',
-    technologies: ['Linux', 'Wireshark', 'Nmap', 'Metasploit', 'Python'],
-    githubUrl: 'https://github.com',
+    title: 'Cybersecurity Lab Exercises',
+    description: 'Hands-on learning exercises focused on network scanning, basic vulnerability assessment, and digital forensics.',
+    technologies: ['Linux', 'Wireshark', 'Nmap', 'Python'],
+    category: 'Learning Project',
     icon: Shield,
   },
   {
-    title: 'AI-Powered Projects',
-    description: 'Upcoming projects leveraging machine learning and AI to solve real-world problems. Stay tuned for innovative solutions.',
-    technologies: ['Python', 'TensorFlow', 'OpenAI API', 'FastAPI'],
-    icon: Brain,
+    title: 'Developer Portfolio',
+    description: 'A personal portfolio built to present my engineering education, backend work, learning projects, and contact information.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    category: 'Personal Project',
+    githubUrl: 'https://github.com/TinoJp/Augustine-portifolio',
+    icon: Code2,
   },
 ];
 
@@ -110,6 +117,11 @@ export function Projects() {
                         {tech}
                       </span>
                     ))}
+                  </div>
+
+                  {/* Category */}
+                  <div className="text-xs font-medium uppercase tracking-wide text-cyan-500 mb-4">
+                    {project.category}
                   </div>
 
                   {/* Actions */}

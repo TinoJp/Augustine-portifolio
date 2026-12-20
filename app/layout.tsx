@@ -1,27 +1,15 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
 
 import { ThemeProvider } from '@/components/theme-provider';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { BackToTop } from '@/components/back-to-top';
 import { CustomCursor } from '@/components/custom-cursor';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://portfolio.dev'),
-  title: 'Engineer | Backend Developer & Cybersecurity Enthusiast',
+  title: 'Augustine John Pauline | Computer Engineering Student & Backend Developer',
   description:
-    'Computer Engineering Student specializing in Java, Spring Boot, REST APIs, PostgreSql, C++, Python, and Cybersecurity.',
+    'Computer Engineering student at DIT, backend developer, and cybersecurity enthusiast focused on Java, Spring Boot, REST APIs, databases, and secure software development.',
   keywords: [
     'Backend Developer',
     'Java',
@@ -39,7 +27,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://portfolio.dev',
     siteName: 'Engineer Portfolio',
     title: 'Eng Augustine  | Backend Developer & Cybersecurity Enthusiast',
     description:
@@ -59,7 +46,7 @@ export const metadata: Metadata = {
     title: 'Eng Augustine  | Backend Developer & Cybersecurity Enthusiast',
     description:
       'Computer Engineering Student specializing in Java, Spring Boot, REST APIs, SQL, C++, Python, and Cybersecurity.',
-    images: ['/public/IMG_20250910_141529_792.jpg'],
+    images: ['public/IMG_20250910_141529_792.jpg'],
     creator: '@engaugustine',
   },
 
@@ -83,7 +70,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrains.variable} font-sans`}>
+      <body className={`font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

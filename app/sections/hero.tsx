@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from 'framer-motion';
-import { Download, Github, Linkedin, Mail, ChevronDown, Code2, Database, Shield, Cpu } from 'lucide-react';
+import { Download, Linkedin, Mail, ChevronDown, Code2, Database, Shield, Cpu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TypingEffect } from '@/components/typing-effect';
 
@@ -210,14 +210,6 @@ export function Hero() {
 
 
             <div className="flex gap-3 justify-center lg:justify-start">
-
-
-              <a
-              href="https://github.com/magesa01"
-              className="p-3 rounded-xl glass"
-              >
-                <Github/>
-              </a>
 
 
               <a
