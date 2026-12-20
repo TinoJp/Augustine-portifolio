@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Host: augustine-portifolio.vercel.app
 Sitemap: https://augustine-portifolio.vercel.app/sitemap.xml

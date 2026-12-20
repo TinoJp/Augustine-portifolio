@@ -3,7 +3,24 @@
   "short_name": "Augustine",
   "description": "Computer Engineering student portfolio focused on software development and cybersecurity.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "en-TZ",
+  "icons": [
+    {
+      "src": "/IMG_20250910_141529_792.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/IMG_20250910_141529_792.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
   "background_color": "#0a0a0f",
   "theme_color": "#0ea5e9"
 }
