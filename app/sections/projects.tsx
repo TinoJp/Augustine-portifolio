@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink, Shield, ShoppingBag } from 'lucide-react';
 import { SectionWrapper } from '@/components/section-wrapper';
@@ -15,6 +16,7 @@ interface Project {
   githubUrl?: string;
   demoUrl?: string;
   icon: React.ElementType;
+  image?: string;
 }
 
 const projects: Project[] = [
@@ -27,6 +29,7 @@ const projects: Project[] = [
     githubUrl: 'https://github.com/TinoJp/IcaShop',
     demoUrl: 'https://icashop.co.tz',
     icon: ShoppingBag,
+    image: '/icashop.png',
   },
   {
     title: 'ThreatWatch',
@@ -57,10 +60,20 @@ export function Projects() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <GlassCard className="h-full flex flex-col overflow-hidden">
-                <div className="relative h-44 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 flex items-center justify-center">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20">
-                    <project.icon className="w-10 h-10 text-cyan-400" aria-hidden="true" />
-                  </div>
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-cyan-500/10 to-blue-500/10 flex items-center justify-center">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} project preview`}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20">
+                      <project.icon className="w-10 h-10 text-cyan-400" aria-hidden="true" />
+                    </div>
+                  )}
                   <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-background/80 border border-border text-xs font-medium">
                     {project.status}
                   </span>

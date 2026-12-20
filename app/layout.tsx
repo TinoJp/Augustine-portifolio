@@ -62,7 +62,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/IMG_20250910_141529_792.jpg',
+    icon: '/logo.ico',
+    shortcut: '/logo.ico',
     apple: '/IMG_20250910_141529_792.jpg',
   },
   openGraph: {

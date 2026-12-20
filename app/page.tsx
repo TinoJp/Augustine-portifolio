@@ -10,8 +10,6 @@ import { Experience } from './sections/experience';
 import { Education } from './sections/education';
 import { Certificates } from './sections/certificates';
 import { Services } from './sections/services';
-import { Blog } from './sections/blog';
-import { Testimonials } from './sections/testimonials';
 import { Contact } from './sections/contact';
 
 export default function Home() {
@@ -28,8 +26,6 @@ export default function Home() {
       <Education />
       <Certificates />
       <Services />
-      <Blog />
-      <Testimonials />
       <Contact />
       <Footer />
     </main>
